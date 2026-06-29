@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>旅途清單</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-left">
+    <span class="header-eyebrow">✈️ 旅途必買</span>
+    <span class="header-title">購物清單</span>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="openTagModal()" title="管理標籤">🏷️</button>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats-bar" id="statsBar"></div>
+
+<!-- Tag filter bar -->
+<div class="tag-bar" id="tagBar"></div>
+
+<!-- Main scroll -->
+<div class="main-scroll" id="mainScroll">
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">🛍️</div>
+    <p>還沒有清單項目<br>點下方 + 開始加入商品</p>
+    <small>可以上傳照片、加標籤、記連結</small>
+  </div>
+  <div class="cards-grid" id="cardsGrid" style="display:none"></div>
+</div>
+
+<!-- Bottom nav -->
+<div class="bottom-nav">
+  <button class="nav-btn active" id="navAll" onclick="setView('all')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+    </svg>
+    全部
+  </button>
+  <button class="nav-add" onclick="openAddModal()" aria-label="新增商品">＋</button>
+  <button class="nav-btn" id="navBought" onclick="setView('bought')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M20 6L9 17l-5-5"/>
+    </svg>
+    已購買
+  </button>
+</div>
+
+<!-- ══════════════════════════════
+     ADD / EDIT MODAL
+══════════════════════════════ -->
+<div class="modal-overlay" id="addModal" onclick="closeIfOverlay(event,'addModal')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <span class="modal-title" id="addModalTitle">新增商品</span>
+      <button class="modal-close" onclick="closeModal('addModal')">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- Image upload -->
+      <div class="field">
+        <label>商品照片</label>
+        <div class="img-upload-area" id="imgUploadArea" onclick="document.getElementById('imgFileInput').click()">
+          <input type="file" id="imgFileInput" accept="image/*" onchange="handleImgUpload(event)">
+          <span class="img-upload-icon">📷</span>
+          <span>點擊上傳照片</span>
+        </div>
+      </div>
+
+      <!-- Name -->
+      <div class="field">
+        <label>商品名稱 *</label>
+        <input type="text" id="inputName" placeholder="e.g. 京都漬物禮盒" maxlength="50">
+      </div>
+
+      <!-- Description -->
+      <div class="field">
+        <label>描述 / 備忘</label>
+        <textarea id="inputDesc" placeholder="顏色、尺寸、注意事項…" rows="3" maxlength="200"></textarea>
+      </div>
+
+      <!-- Link -->
+      <div class="field">
+        <label>購買連結</label>
+        <input type="url" id="inputLink" placeholder="https://...">
+      </div>
+
+      <!-- Tags -->
+      <div class="field">
+        <label>標籤</label>
+        <div class="tag-select-row" id="tagSelectRow"></div>
+      </div>
+
+      <button class="submit-btn" onclick="saveItem()">儲存商品</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     DETAIL MODAL
+══════════════════════════════ -->
+<div class="modal-overlay" id="detailModal" onclick="closeIfOverlay(event,'detailModal')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     TAG MANAGE MODAL
+══════════════════════════════ -->
+<div class="modal-overlay" id="tagModal" onclick="closeIfOverlay(event,'tagModal')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <span class="modal-title">管理標籤</span>
+      <button class="modal-close" onclick="closeModal('tagModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="tag-manage-list" id="tagManageList"></div>
+
+      <div style="margin-top:8px">
+        <div style="font-size:12px;font-weight:600;color:#5A5855;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px">新增標籤</div>
+        <div class="color-presets" id="colorPresets"></div>
+        <div class="add-tag-row" style="margin-top:10px">
+          <div class="color-preview-btn" id="colorPreviewBtn" style="background:#FF6B35">
+            <input type="color" id="newTagColor" value="#FF6B35" oninput="syncColorPreview(this.value)">
+          </div>
+          <input class="add-tag-input" type="text" id="newTagName" placeholder="標籤名稱" maxlength="12">
+          <button class="add-tag-btn" onclick="addTag()">新增</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
